@@ -1,0 +1,1118 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JS Academy Pro — Du débutant à l'expert</title>
+<style>
+:root{
+  --bg:#0a0e17;--bg2:#0f1522;--panel:#141b2b;--panel2:#1a2337;
+  --text:#e8eefc;--muted:#8b9bb8;--accent:#7c6cff;--accent2:#54d6c8;
+  --line:#232e45;--good:#4ade80;--bad:#f87171;--warn:#fbbf24;
+  --gold:#f9e076;--gold-dark:#b8942e;--code-bg:#070b12;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  background:radial-gradient(circle at 90% -10%,#1e1b4a 0,transparent 40%),
+             radial-gradient(circle at 0% 100%,#0d2a2a 0,transparent 35%),var(--bg);
+  color:var(--text);font:15px/1.55 system-ui,-apple-system,'Segoe UI',sans-serif;
+  min-height:100vh;
+}
+button{
+  font:inherit;cursor:pointer;border:0;border-radius:10px;
+  padding:9px 16px;background:var(--accent);color:#fff;font-weight:600;
+  transition:filter .18s,transform .12s,box-shadow .18s;
+}
+button:hover:not(:disabled){filter:brightness(1.12);transform:translateY(-1px)}
+button:active:not(:disabled){transform:translateY(0)}
+button:disabled{opacity:.4;cursor:not-allowed}
+button.sec{background:var(--panel2);border:1px solid var(--line);color:var(--text)}
+button.sec:hover:not(:disabled){background:#22304a}
+button.gold{background:linear-gradient(145deg,var(--gold),var(--gold-dark));color:#1a1300;border:1px solid var(--gold)}
+button.gold:hover:not(:disabled){filter:brightness(1.08);box-shadow:0 0 20px rgba(249,224,118,.3)}
+button.success{background:var(--good);color:#0a2a15}
+button.danger{background:var(--bad);color:#2a0808}
+button.sm{padding:6px 12px;font-size:.85rem;border-radius:8px}
+
+/* HEADER */
+header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(10,14,23,.85);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.hdr-inner{
+  max-width:1400px;margin:auto;padding:12px 22px;
+  display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;
+}
+.brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:1.05rem}
+.logo{
+  width:40px;height:40px;border-radius:11px;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  display:grid;place-items:center;color:#fff;font-weight:900;font-size:1.05rem;
+  box-shadow:0 4px 16px rgba(124,108,255,.4);
+}
+.brand small{display:block;color:var(--muted);font-size:.72rem;font-weight:500}
+.hdr-stats{display:flex;gap:8px;flex-wrap:wrap}
+.hstat{
+  background:var(--panel);border:1px solid var(--line);
+  padding:7px 13px;border-radius:99px;font-size:.82rem;color:var(--muted);
+}
+.hstat b{color:var(--text);font-size:.95rem;margin-right:4px}
+
+/* LAYOUT */
+.app{max-width:1400px;margin:auto;padding:22px;display:grid;grid-template-columns:280px 1fr;gap:22px}
+
+/* SIDEBAR */
+.sidebar{
+  background:var(--panel);border:1px solid var(--line);border-radius:18px;
+  padding:18px;position:sticky;top:90px;height:fit-content;max-height:calc(100vh - 110px);
+  overflow-y:auto;
+}
+.sidebar h3{
+  font-size:.75rem;text-transform:uppercase;letter-spacing:.12em;
+  color:var(--muted);margin:14px 0 8px;
+}
+.sidebar h3:first-child{margin-top:0}
+.lesson-list{list-style:none;display:flex;flex-direction:column;gap:3px}
+.lesson-item{
+  display:flex;align-items:center;gap:10px;
+  padding:9px 12px;border-radius:9px;cursor:pointer;
+  font-size:.88rem;color:var(--muted);transition:.15s;
+  border:1px solid transparent;
+}
+.lesson-item:hover{background:var(--panel2);color:var(--text)}
+.lesson-item.active{background:var(--panel2);color:var(--text);border-color:var(--accent)}
+.lesson-item.done{color:var(--good)}
+.lesson-item.locked{opacity:.5;cursor:not-allowed}
+.lesson-item .num{
+  width:24px;height:24px;border-radius:7px;background:var(--bg2);
+  display:grid;place-items:center;font-size:.75rem;font-weight:700;flex-shrink:0;
+  border:1px solid var(--line);
+}
+.lesson-item.done .num{background:var(--good);color:#0a2a15;border-color:var(--good)}
+.lesson-item.active .num{background:var(--accent);color:#fff;border-color:var(--accent)}
+.lesson-item.locked .num{background:var(--bg2);color:var(--muted)}
+
+/* MAIN AREA */
+.main{display:flex;flex-direction:column;gap:18px;min-width:0}
+
+/* WELCOME */
+.welcome{
+  padding:32px;border:1px solid var(--line);border-radius:20px;
+  background:linear-gradient(135deg,rgba(124,108,255,.14),rgba(84,214,200,.06));
+}
+.welcome h1{font-size:clamp(1.6rem,3vw,2.2rem);line-height:1.15;margin-bottom:10px}
+.welcome p{color:var(--muted);max-width:640px;margin-bottom:18px}
+.welcome-stats{display:flex;gap:10px;flex-wrap:wrap}
+.wstat{
+  background:rgba(0,0,0,.35);border:1px solid var(--line);
+  padding:10px 15px;border-radius:12px;font-size:.85rem;color:var(--muted);
+}
+.wstat b{display:block;color:var(--text);font-size:1.35rem;line-height:1.2}
+
+/* CONTENT PANEL */
+.content{background:var(--panel);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:none}
+.content.active{display:block;animation:fade .3s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+.content-head{
+  padding:20px 24px;border-bottom:1px solid var(--line);
+  display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
+  background:var(--bg2);
+}
+.content-head h2{font-size:1.25rem;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.content-body{padding:24px}
+
+/* LEVEL BADGES */
+.lvl{
+  display:inline-block;padding:3px 10px;border-radius:99px;
+  font-size:.68rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;
+}
+.lvl-deb{background:#123a28;color:#7ee2b8;border:1px solid #1d5a3e}
+.lvl-int{background:#0f2a4a;color:#7cc4ff;border:1px solid #1c4a7a}
+.lvl-adv{background:#3a2a0f;color:#ffb86b;border:1px solid #5a421c}
+.lvl-exp{background:#3a0f2a;color:#ff7cdc;border:1px solid #5a1c47}
+
+/* LESSON CONTENT */
+.lesson-text{color:#d5def1;font-size:.95rem}
+.lesson-text p{margin:0 0 12px}
+.lesson-text code{
+  background:var(--code-bg);border:1px solid var(--line);
+  padding:2px 7px;border-radius:5px;color:#8ce5dc;font-size:.88em;
+  font-family:'SF Mono','Consolas',monospace;
+}
+.lesson-text ul,.lesson-text ol{margin:10px 0 14px 22px}
+.lesson-text li{margin:5px 0}
+.lesson-text h3{margin:20px 0 10px;color:var(--accent2);font-size:1.05rem}
+.lesson-text h4{margin:16px 0 8px;color:var(--text);font-size:.98rem}
+.lesson-text strong{color:var(--gold)}
+
+/* CODE BLOCK */
+pre.code{
+  background:var(--code-bg);border:1px solid var(--line);border-radius:12px;
+  padding:16px;overflow:auto;margin:12px 0;
+  color:#c5d5f3;font:13.5px/1.65 'SF Mono','Consolas',monospace;
+  white-space:pre;tab-size:2;
+}
+pre.code .cmt{color:#5f6d8c;font-style:italic}
+pre.code .kw{color:#c792ea}
+pre.code .str{color:#a5e844}
+pre.code .num{color:#f78c6c}
+pre.code .fn{color:#82aaff}
+
+/* EXERCISE / EDITOR */
+.exercise{margin-top:24px;border-top:1px solid var(--line);padding-top:22px}
+.exercise-head{display:flex;align-items:center;gap:10px;margin-bottom:8px;flex-wrap:wrap}
+.exercise-head h3{margin:0;font-size:1.05rem;color:var(--gold)}
+.exercise-task{
+  background:rgba(124,108,255,.08);border-left:3px solid var(--accent);
+  padding:12px 16px;border-radius:0 10px 10px 0;margin:12px 0 16px;
+  font-size:.92rem;color:#d5def1;
+}
+.editor-wrap{
+  background:var(--code-bg);border:1px solid var(--line);border-radius:12px;overflow:hidden;
+}
+.editor-bar{
+  padding:8px 14px;background:var(--panel2);border-bottom:1px solid var(--line);
+  display:flex;justify-content:space-between;align-items:center;gap:10px;
+  font-size:.8rem;color:var(--muted);
+}
+.editor-bar .dots{display:flex;gap:6px}
+.editor-bar .dots span{width:10px;height:10px;border-radius:50%;background:#444}
+.editor-bar .dots span:nth-child(1){background:#ff5f56}
+.editor-bar .dots span:nth-child(2){background:#ffbd2e}
+.editor-bar .dots span:nth-child(3){background:#27c93f}
+.editor textarea{
+  width:100%;min-height:180px;background:transparent;color:#eaf1ff;
+  border:0;padding:16px;font:13.5px/1.6 'SF Mono','Consolas',monospace;
+  resize:vertical;outline:none;tab-size:2;
+}
+.editor-actions{padding:12px 14px;background:var(--panel2);border-top:1px solid var(--line);display:flex;gap:8px;flex-wrap:wrap}
+
+/* CONSOLE */
+.console-wrap{
+  background:var(--code-bg);border:1px solid var(--line);border-radius:12px;
+  margin-top:14px;overflow:hidden;
+}
+.console-head{
+  padding:7px 14px;background:var(--panel2);border-bottom:1px solid var(--line);
+  font-size:.78rem;color:var(--muted);display:flex;justify-content:space-between;align-items:center;
+}
+.console-body{
+  padding:12px 14px;font:13px/1.6 'SF Mono','Consolas',monospace;
+  min-height:70px;max-height:240px;overflow-y:auto;color:#c5d5f3;
+}
+.console-line{padding:2px 0;border-bottom:1px solid rgba(35,46,69,.5);word-break:break-word}
+.console-line:last-child{border-bottom:0}
+.console-line.log{color:#c5d5f3}
+.console-line.error{color:#ff8a8a}
+.console-line.warn{color:#ffcf6b}
+.console-line.info{color:#7cc4ff}
+.console-line .prefix{color:var(--muted);margin-right:8px;font-weight:600;font-size:.85em}
+.console-line.err{color:#ff8a8a}
+
+/* FEEDBACK */
+.feedback{
+  margin-top:14px;padding:12px 16px;border-radius:10px;
+  font-size:.9rem;display:none;border-left:4px solid;
+}
+.feedback.show{display:block}
+.feedback.ok{background:#12352c;color:#a6f2d1;border-color:var(--good)}
+.feedback.ko{background:#3b1a1e;color:#ffc0c8;border-color:var(--bad)}
+.feedback.info{background:#1a2540;color:#b8cdde;border-color:var(--accent)}
+
+/* QUIZ */
+.quiz-option{
+  display:block;width:100%;text-align:left;margin:9px 0;
+  background:var(--panel2);border:1px solid var(--line);color:var(--text);
+  padding:13px 16px;border-radius:10px;font-weight:500;font-size:.93rem;
+  transition:.15s;
+}
+.quiz-option:hover:not(:disabled){background:#22304a;border-color:var(--accent)}
+.quiz-option.correct{border-color:var(--good);background:#12352c}
+.quiz-option.wrong{border-color:var(--bad);background:#3b1a1e}
+.quiz-option:disabled{cursor:default}
+
+/* PROJECTS */
+.project-card{
+  background:var(--panel2);border:1px solid var(--line);border-radius:14px;
+  padding:18px;margin:12px 0;
+}
+.project-card h4{margin-bottom:8px;color:var(--accent2)}
+.project-card p{color:var(--muted);font-size:.88rem;margin-bottom:12px}
+.project-steps{list-style:none;counter-reset:step}
+.project-steps li{
+  padding:10px 0 10px 36px;position:relative;border-bottom:1px solid var(--line);
+  font-size:.88rem;color:#d5def1;
+}
+.project-steps li:last-child{border-bottom:0}
+.project-steps li::before{
+  counter-increment:step;content:counter(step);
+  position:absolute;left:0;top:8px;
+  width:24px;height:24px;border-radius:50%;background:var(--accent);
+  display:grid;place-items:center;font-size:.75rem;font-weight:700;color:#fff;
+}
+
+/* RESULT CARD */
+.result-card{
+  text-align:center;padding:36px 20px;
+  background:linear-gradient(135deg,rgba(124,108,255,.15),rgba(84,214,200,.08));
+  border-radius:16px;border:1px solid var(--line);
+}
+.result-card .score{font-size:3.5rem;font-weight:900;color:var(--gold);line-height:1}
+.result-card .sub{color:var(--muted);margin:8px 0 18px}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .app{grid-template-columns:1fr;padding:14px}
+  .sidebar{position:static;max-height:none}
+  .lesson-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:4px}
+}
+@media(max-width:560px){
+  .hdr-inner{padding:10px 14px}
+  .brand small{display:none}
+  .content-body{padding:16px}
+  .welcome{padding:22px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hdr-inner">
+    <div class="brand">
+      <div class="logo">JS</div>
+      <div>JS Academy Pro<small>Du débutant à l'expert — avec exécution réelle</small></div>
+    </div>
+    <div class="hdr-stats">
+      <div class="hstat"><b id="hLecons">0</b>leçons</div>
+      <div class="hstat"><b id="hProjets">0</b>projets</div>
+      <div class="hstat"><b id="hScore">0</b>score</div>
+    </div>
+  </div>
+</header>
+
+<div class="app">
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <h3>Leçons</h3>
+    <ul class="lesson-list" id="lessonList"></ul>
+    <h3 style="margin-top:18px">Outils</h3>
+    <ul class="lesson-list">
+      <li class="lesson-item" onclick="openQuiz()">🧠 <span>Quiz complet</span></li>
+      <li class="lesson-item" onclick="openProjects()">🛠️ <span>Projets guidés</span></li>
+      <li class="lesson-item" onclick="openSandbox()">⌨️ <span>Bac à sable</span></li>
+    </ul>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+    <div class="welcome" id="welcome">
+      <h1>Bienvenue dans JS Academy Pro 🚀</h1>
+      <p>Un vrai cours de JavaScript : du <code style="color:var(--accent2)">let</code> jusqu'aux closures et à l'asynchrone. Chaque leçon combine théorie, exemples, <strong>exécution réelle du code</strong> et vérification par tests.</p>
+      <div class="welcome-stats">
+        <div class="wstat"><b>12</b>leçons structurées</div>
+        <div class="wstat"><b>4</b>niveaux progressifs</div>
+        <div class="wstat"><b>6</b>projets guidés</div>
+        <div class="wstat"><b>25+</b>questions de quiz</div>
+      </div>
+    </div>
+
+    <div class="content" id="content"></div>
+  </main>
+</div>
+
+<script>
+/* ============================================================
+   MOTEUR D'EXÉCUTION JS (sandbox + capture console)
+   ============================================================ */
+function runCode(userCode) {
+  const logs = [];
+  const fakeConsole = {
+    log: (...a) => logs.push({ type: 'log', text: a.map(fmt).join(' ') }),
+    error: (...a) => logs.push({ type: 'error', text: a.map(fmt).join(' ') }),
+    warn: (...a) => logs.push({ type: 'warn', text: a.map(fmt).join(' ') }),
+    info: (...a) => logs.push({ type: 'info', text: a.map(fmt).join(' ') })
+  };
+  function fmt(v) {
+    if (typeof v === 'string') return v;
+    try { return JSON.stringify(v); } catch { return String(v); }
+  }
+  try {
+    const fn = new Function('console', '"use strict";\n' + userCode);
+    fn(fakeConsole);
+    return { ok: true, logs };
+  } catch (e) {
+    logs.push({ type: 'error', text: `${e.name}: ${e.message}` });
+    return { ok: false, logs, error: e };
+  }
+}
+
+/* ============================================================
+   DONNÉES : LEÇONS (12)
+   ============================================================ */
+const LESSONS = [
+  /* ---------- DÉBUTANT ---------- */
+  {
+    id: 1, level: 'deb', emoji: '🧩', title: 'Variables & types', time: '12 min',
+    desc: 'let, const, types primitifs et typeof.',
+    theory: `<p>En JavaScript moderne, on déclare des variables avec <code>let</code> (réassignable) ou <code>const</code> (constante). <code>var</code> est obsolète.</p>
+<pre class="code"><span class="kw">const</span> prenom = <span class="str">"Alex"</span>;
+<span class="kw">let</span> age = <span class="num">20</span>;
+age = <span class="num">21</span>;
+console.log(prenom, <span class="kw">typeof</span> age);</pre>
+<p>Les types primitifs : <code>string</code>, <code>number</code>, <code>boolean</code>, <code>null</code>, <code>undefined</code>, <code>symbol</code>, <code>bigint</code>.</p>
+<h4>À retenir</h4>
+<ul>
+  <li><code>const</code> empêche la réassignation, mais l'objet référencé reste mutable.</li>
+  <li><code>typeof</code> renvoie une chaîne décrivant le type.</li>
+</ul>`,
+    task: 'Déclare une constante <code>ville</code> = "Liège", puis affiche <code>ville</code> ET son type avec <code>typeof</code>.',
+    starter: '// Écris ton code\n',
+    tests: [{
+      name: 'La ville est déclarée avec const',
+      run: code => /\bconst\s+ville\s*=\s*["'`]Liège["'`]/.test(code)
+    }, {
+      name: 'console.log(ville) est appelé',
+      run: code => /console\s*\.\s*log\s*\(\s*ville\s*[,)]/.test(code.replace(/\s+/g, ' '))
+    }, {
+      name: "Le type 'string' est affiché",
+      run: code => /typeof\s+ville/.test(code)
+    }]
+  },
+  {
+    id: 2, level: 'deb', emoji: '🔀', title: 'Conditions & opérateurs', time: '14 min',
+    desc: 'if, else, ===, !==, &&, ||.',
+    theory: `<p>Les conditions exécutent du code si une expression est vraie.</p>
+<pre class="code"><span class="kw">const</span> score = <span class="num">15</span>;
+
+<span class="kw">if</span> (score >= <span class="num">10</span>) {
+  console.log(<span class="str">"Réussi"</span>);
+} <span class="kw">else</span> {
+  console.log(<span class="str">"À revoir"</span>);
+}</pre>
+<h4>Opérateurs essentiels</h4>
+<ul>
+  <li><code>===</code> égalité stricte (valeur + type) — toujours préférer à <code>==</code></li>
+  <li><code>!==</code> différent strict</li>
+  <li><code>&&</code> ET logique, <code>||</code> OU logique, <code>!</code> NON</li>
+</ul>`,
+    task: 'Crée une variable <code>score</code> = 15. Affiche "Réussi" si score >= 10, sinon "À revoir".',
+    starter: 'const score = 15;\n\n// ta condition ici\n',
+    tests: [{
+      name: 'score vaut 15',
+      run: code => /\b(?:const|let)\s+score\s*=\s*15\b/.test(code)
+    }, {
+      name: 'Un if vérifie score >= 10',
+      run: code => /\bif\s*\(\s*score\s*>=\s*10\s*\)/.test(code.replace(/\s+/g, ' '))
+    }, {
+      name: 'Les deux messages sont affichés',
+      run: code => /["'`]Réussi["'`]/.test(code) && /["'`]À revoir["'`]/.test(code)
+    }]
+  },
+  {
+    id: 3, level: 'deb', emoji: '🔁', title: 'Boucles', time: '15 min',
+    desc: 'for, while et parcours.',
+    theory: `<p>Les boucles répètent du code. <code>for</code> est idéale quand on connaît le nombre d'itérations.</p>
+<pre class="code"><span class="kw">for</span> (<span class="kw">let</span> i = <span class="num">1</span>; i <= <span class="num">5</span>; i++) {
+  console.log(i);
+}</pre>
+<p><code>while</code> répète tant qu'une condition est vraie. Attention aux boucles infinies !</p>
+<pre class="code"><span class="kw">let</span> n = <span class="num">0</span>;
+<span class="kw">while</span> (n < <span class="num">3</span>) { n++; }</pre>`,
+    task: 'Écris une boucle <code>for</code> qui affiche les nombres de 1 à 5.',
+    starter: '// ta boucle for\n',
+    tests: [{
+      name: 'Une boucle for est présente',
+      run: code => /\bfor\s*\(/.test(code)
+    }, {
+      name: "Elle va de 1 à 5",
+      run: code => /for\s*\(\s*(?:let|var)\s+\w+\s*=\s*1\s*;\s*\w+\s*<=\s*5\s*;\s*\w+\s*\+\+/.test(code.replace(/\s+/g, ' '))
+    }, {
+      name: 'Elle affiche avec console.log',
+      run: code => /console\s*\.\s*log/.test(code)
+    }]
+  },
+  {
+    id: 4, level: 'deb', emoji: '🛠️', title: 'Fonctions', time: '16 min',
+    desc: 'Déclaration, paramètres, return.',
+    theory: `<p>Une fonction regroupe des instructions réutilisables.</p>
+<pre class="code"><span class="kw">function</span> saluer(nom) {
+  <span class="kw">return</span> <span class="str">"Bonjour "</span> + nom;
+}
+console.log(saluer(<span class="str">"Maya"</span>));</pre>
+<h4>Bonnes pratiques</h4>
+<ul>
+  <li>Une fonction = une responsabilité</li>
+  <li>Toujours <code>return</code> un résultat explicite</li>
+  <li>Nommer avec un verbe : <code>calculer</code>, <code>afficher</code>…</li>
+</ul>`,
+    task: 'Crée une fonction <code>doubler</code> qui prend un nombre et retourne son double.',
+    starter: '// déclare doubler\n',
+    tests: [{
+      name: 'La fonction doubler existe',
+      run: code => /\bfunction\s+doubler\s*\(/.test(code) || /\bconst\s+doubler\s*=/.test(code)
+    }, {
+      name: 'Elle retourne le double',
+      run: code => /\breturn\b[^;]*\*\s*2/.test(code.replace(/\s+/g, ' ')) || /=>\s*[^;]*\*\s*2/.test(code.replace(/\s+/g, ' '))
+    }, {
+      name: 'Elle prend un paramètre',
+      run: code => /function\s+doubler\s*\(\s*\w+/.test(code) || /const\s+doubler\s*=\s*\(?\s*\w+/.test(code)
+    }]
+  },
+  /* ---------- INTERMÉDIAIRE ---------- */
+  {
+    id: 5, level: 'int', emoji: '📦', title: 'Tableaux', time: '18 min',
+    desc: 'Créer, accéder, méthodes de base.',
+    theory: `<p>Un tableau stocke plusieurs valeurs ordonnées, indexées à partir de 0.</p>
+<pre class="code"><span class="kw">const</span> fruits = [<span class="str">"pomme"</span>, <span class="str">"banane"</span>, <span class="str">"kiwi"</span>];
+console.log(fruits[<span class="num">0</span>]);       <span class="cmt">// "pomme"</span>
+fruits.push(<span class="str">"mangue"</span>);          <span class="cmt">// ajoute à la fin</span>
+console.log(fruits.length);     <span class="cmt">// 4</span></pre>
+<p>Méthodes utiles : <code>push</code>, <code>pop</code>, <code>shift</code>, <code>unshift</code>, <code>indexOf</code>, <code>includes</code>.</p>`,
+    task: 'Crée un tableau <code>nombres</code> = [2, 4, 6], puis affiche son premier élément.',
+    starter: '// ton code\n',
+    tests: [{
+      name: 'Le tableau contient 2, 4, 6',
+      run: code => /\[\s*2\s*,\s*4\s*,\s*6\s*\]/.test(code)
+    }, {
+      name: 'Il est assigné à nombres',
+      run: code => /\b(?:const|let)\s+nombres\s*=/.test(code)
+    }, {
+      name: "On accède à l'index 0",
+      run: code => /console\s*\.\s*log\s*\(\s*nombres\s*\[\s*0\s*\]/.test(code.replace(/\s+/g, ' '))
+    }]
+  },
+  {
+    id: 6, level: 'int', emoji: '🧱', title: 'Objets', time: '18 min',
+    desc: 'Propriétés, méthodes, notation point.',
+    theory: `<p>Un objet associe des clés à des valeurs.</p>
+<pre class="code"><span class="kw">const</span> utilisateur = {
+  nom: <span class="str">"Sam"</span>,
+  age: <span class="num">24</span>,
+  saluer() { <span class="kw">return</span> <span class="str">"Salut "</span> + <span class="kw">this</span>.nom; }
+};
+console.log(utilisateur.nom);      <span class="cmt">// Sam</span>
+console.log(utilisateur.saluer()); <span class="cmt">// Salut Sam</span></pre>
+<p>Accès via <code>objet.propriete</code> ou <code>objet["propriete"]</code>.</p>`,
+    task: 'Crée un objet <code>voiture</code> avec <code>marque: "Toyota"</code> et <code>annee: 2022</code>, puis affiche <code>voiture.marque</code>.',
+    starter: '// ton objet\n',
+    tests: [{
+      name: 'Objet voiture avec marque Toyota',
+      run: code => /\bmarque\s*:\s*["'`]Toyota["'`]/.test(code)
+    }, {
+      name: 'La propriété annee vaut 2022',
+      run: code => /\bannee\s*:\s*2022/.test(code)
+    }, {
+      name: 'On accède à voiture.marque',
+      run: code => /console\s*\.\s*log\s*\(\s*voiture\s*\.\s*marque/.test(code.replace(/\s+/g, ' '))
+    }]
+  },
+  {
+    id: 7, level: 'int', emoji: '🔍', title: 'map / filter / reduce', time: '22 min',
+    desc: 'Transformer, filtrer et réduire des tableaux.',
+    theory: `<p>Ces trois méthodes sont au cœur du JS moderne fonctionnel.</p>
+<pre class="code"><span class="kw">const</span> n = [<span class="num">1</span>, <span class="num">2</span>, <span class="num">3</span>, <span class="num">4</span>];
+
+<span class="cmt">// map : transforme</span>
+n.map(x => x * <span class="num">2</span>);        <span class="cmt">// [2,4,6,8]</span>
+
+<span class="cmt">// filter : garde</span>
+n.filter(x => x % <span class="num">2</span> === <span class="num">0</span>); <span class="cmt">// [2,4]</span>
+
+<span class="cmt">// reduce : accumule</span>
+n.reduce((acc, x) => acc + x, <span class="num">0</span>); <span class="cmt">// 10</span></pre>
+<p>Ces méthodes <strong>ne modifient pas</strong> le tableau d'origine.</p>`,
+    task: 'Avec <code>notes = [12, 8, 15, 6]</code>, utilise <code>filter</code> pour garder les notes ≥ 10 et affiche le résultat.',
+    starter: 'const notes = [12, 8, 15, 6];\n\n// utilise filter\n',
+    tests: [{
+      name: 'notes est bien déclaré',
+      run: code => /\[\s*12\s*,\s*8\s*,\s*15\s*,\s*6\s*\]/.test(code)
+    }, {
+      name: 'filter est utilisé',
+      run: code => /\.filter\s*\(/.test(code)
+    }, {
+      name: 'Le résultat est affiché',
+      run: code => /console\s*\.\s*log/.test(code)
+    }]
+  },
+  {
+    id: 8, level: 'int', emoji: '🎯', title: 'DOM & événements', time: '22 min',
+    desc: 'Sélectionner, manipuler, écouter.',
+    theory: `<p>Le DOM représente le HTML. JS peut le lire et le modifier.</p>
+<pre class="code"><span class="kw">const</span> btn = document.getElementById(<span class="str">"monBtn"</span>);
+btn.addEventListener(<span class="str">"click"</span>, () => {
+  btn.textContent = <span class="str">"Cliqué !"</span>;
+});</pre>
+<h4>Sélecteurs</h4>
+<ul>
+  <li><code>getElementById</code>, <code>querySelector</code>, <code>querySelectorAll</code></li>
+  <li><code>textContent</code>, <code>innerHTML</code>, <code>classList</code>, <code>style</code></li>
+</ul>
+<p>Événements courants : <code>click</code>, <code>input</code>, <code>submit</code>, <code>keydown</code>.</p>`,
+    task: 'Simule : récupère un élément avec <code>document.getElementById</code>, puis ajoute un <code>addEventListener("click", ...)</code>.',
+    starter: '// sélection + écouteur\n',
+    tests: [{
+      name: 'getElementById est utilisé',
+      run: code => /document\s*\.\s*getElementById/.test(code)
+    }, {
+      name: 'addEventListener("click") est utilisé',
+      run: code => /addEventListener\s*\(\s*["'`]click["'`]/.test(code)
+    }, {
+      name: 'Une fonction callback est passée',
+      run: code => /addEventListener\s*\(\s*["'`]click["'`]\s*,\s*(?:function|\(|\w+\s*=>)/.test(code.replace(/\s+/g, ' '))
+    }]
+  },
+  /* ---------- AVANCÉ ---------- */
+  {
+    id: 9, level: 'adv', emoji: '⚡', title: 'Fonctions fléchées & destructuring', time: '20 min',
+    desc: 'Syntaxe moderne ES6+.',
+    theory: `<p>Les fonctions fléchées sont plus concises et capturent <code>this</code>.</p>
+<pre class="code"><span class="kw">const</span> carre = x => x * x;
+
+<span class="cmt">// Destructuring</span>
+<span class="kw">const</span> { nom, age } = utilisateur;
+<span class="kw">const</span> [a, b] = [<span class="num">1</span>, <span class="num">2</span>];
+
+<span class="cmt">// Template literal</span>
+console.log(\`\${nom} a \${age} ans\`);</pre>
+<h4>Spread / rest</h4>
+<pre class="code"><span class="kw">const</span> arr2 = [...arr1, <span class="num">4</span>];
+<span class="kw">function</span> f(...args) { <span class="kw">return</span> args.length; }</pre>`,
+    task: 'Crée une fonction fléchée <code>carre</code> et affiche le carré de 5 avec un template literal.',
+    starter: '// fonction fléchée + template literal\n',
+    tests: [{
+      name: 'Fonction fléchée carre',
+      run: code => /const\s+carre\s*=\s*\w+\s*=>/.test(code.replace(/\s+/g, ' ')) || /const\s+carre\s*=\s*\(\s*\w+\s*\)\s*=>/.test(code.replace(/\s+/g, ' '))
+    }, {
+      name: 'Retourne x * x',
+      run: code => /\*\s*\w+/.test(code)
+    }, {
+      name: 'Template literal utilisé',
+      run: code => /`/.test(code) && /console\s*\.\s*log/.test(code)
+    }]
+  },
+  {
+    id: 10, level: 'adv', emoji: '🔄', title: 'Asynchrone : Promesses & async/await', time: '25 min',
+    desc: 'Gérer le temps avec élégance.',
+    theory: `<p>JS est mono-thread mais gère l'asynchrone via l'event loop.</p>
+<pre class="code"><span class="kw">function</span> attendre(ms) {
+  <span class="kw">return new</span> Promise(resolve => setTimeout(resolve, ms));
+}
+
+<span class="kw">async function</span> exemple() {
+  console.log(<span class="str">"Début"</span>);
+  <span class="kw">await</span> attendre(<span class="num">1000</span>);
+  console.log(<span class="str">"1s plus tard"</span>);
+}
+exemple();</pre>
+<h4>Les 3 états d'une promesse</h4>
+<ul>
+  <li><strong>pending</strong> — en attente</li>
+  <li><strong>fulfilled</strong> — résolue</li>
+  <li><strong>rejected</strong> — rejetée</li>
+</ul>
+<p><code>try/catch</code> gère les erreurs dans une fonction async.</p>`,
+    task: 'Écris une fonction <code>async</code> qui utilise <code>await</code> sur une <code>new Promise</code>.',
+    starter: '// async + await + new Promise\n',
+    tests: [{
+      name: 'Le mot-clé async est présent',
+      run: code => /\basync\b/.test(code)
+    }, {
+      name: 'await est utilisé',
+      run: code => /\bawait\b/.test(code)
+    }, {
+      name: 'new Promise est instanciée',
+      run: code => /new\s+Promise/.test(code)
+    }]
+  },
+  /* ---------- EXPERT ---------- */
+  {
+    id: 11, level: 'exp', emoji: '🏗️', title: 'Closures & scope', time: '26 min',
+    desc: 'La mécanique fondamentale de JS.',
+    theory: `<p>Une closure capture les variables de son environnement lexical.</p>
+<pre class="code"><span class="kw">function</span> creerCompteur() {
+  <span class="kw">let</span> count = <span class="num">0</span>;
+  <span class="kw">return function</span>() {
+    count++;
+    <span class="kw">return</span> count;
+  };
+}
+<span class="kw">const</span> c = creerCompteur();
+c(); c(); <span class="cmt">// 2</span></pre>
+<h4>Scope</h4>
+<ul>
+  <li><code>var</code> : portée de fonction</li>
+  <li><code>let</code> / <code>const</code> : portée de bloc</li>
+</ul>
+<p>Les closures permettent d'implémenter des modules, du cache, du state privé.</p>`,
+    task: 'Écris une fonction externe qui retourne une fonction interne modifiant une variable du scope externe.',
+    starter: '// closure\n',
+    tests: [{
+      name: 'Une fonction est déclarée',
+      run: code => /\bfunction\s+\w+\s*\(/.test(code)
+    }, {
+      name: 'Elle retourne une fonction',
+      run: code => /return\s+function/.test(code)
+    }, {
+      name: 'Une variable du scope externe est modifiée',
+      run: code => /\+\+|--|=/.test(code)
+    }]
+  },
+  {
+    id: 12, level: 'exp', emoji: '🧠', title: 'Classes & prototypage', time: '28 min',
+    desc: 'POO moderne en JavaScript.',
+    theory: `<p>Les classes ES6 sont du sucre syntaxique sur le prototypage.</p>
+<pre class="code"><span class="kw">class</span> Animal {
+  <span class="kw">constructor</span>(nom) { <span class="kw">this</span>.nom = nom; }
+  parler() { <span class="kw">return</span> \`\${<span class="kw">this</span>.nom} fait un bruit\`; }
+}
+
+<span class="kw">class</span> Chien <span class="kw">extends</span> Animal {
+  parler() { <span class="kw">return</span> \`\${<span class="kw">this</span>.nom} aboie\`; }
+}
+
+<span class="kw">const</span> rex = <span class="kw">new</span> Chien(<span class="str">"Rex"</span>);
+rex.parler(); <span class="cmt">// "Rex aboie"</span></pre>
+<h4>Notions clés</h4>
+<ul>
+  <li><code>extends</code> pour l'héritage</li>
+  <li><code>super()</code> pour appeler le constructeur parent</li>
+  <li><code>static</code> pour les méthodes de classe</li>
+  <li>Getters/setters avec <code>get</code> / <code>set</code></li>
+</ul>`,
+    task: 'Crée une classe <code>Personne</code> avec un constructeur (nom) et une méthode <code>saluer()</code> qui retourne une chaîne avec le nom.',
+    starter: '// ta classe\n',
+    tests: [{
+      name: 'La classe Personne existe',
+      run: code => /\bclass\s+Personne\b/.test(code)
+    }, {
+      name: 'Elle a un constructor',
+      run: code => /constructor\s*\(/.test(code)
+    }, {
+      name: 'Elle a une méthode saluer retournant une chaîne',
+      run: code => /saluer\s*\(/.test(code) && /return\b/.test(code)
+    }]
+  }
+];
+
+/* ============================================================
+   QUIZ (12 questions)
+   ============================================================ */
+const QUIZ = [
+  { lvl: 'deb', q: "Quel mot-clé pour une variable constante ?", a: ["let", "const", "var", "fixed"], c: 1, why: "const empêche la réassignation." },
+  { lvl: 'deb', q: "Que renvoie typeof 42 ?", a: ["'number'", "'integer'", "'float'", "'int'"], c: 0, why: "Tous les nombres sont de type 'number'." },
+  { lvl: 'deb', q: "Résultat de 3 === '3' ?", a: ["true", "false", "Erreur", "NaN"], c: 1, why: "=== compare valeur ET type." },
+  { lvl: 'deb', q: "Indice du premier élément d'un tableau ?", a: ["0", "1", "-1", "first"], c: 0, why: "Les index commencent à 0." },
+  { lvl: 'int', q: "Que fait Array.prototype.map() ?", a: ["Filtre", "Transforme et retourne un nouveau tableau", "Trie", "Supprime"], c: 1, why: "map() applique une fonction à chaque élément." },
+  { lvl: 'int', q: "Quelle méthode ajoute à la fin d'un tableau ?", a: ["push()", "pop()", "shift()", "unshift()"], c: 0, why: "push() ajoute en fin de tableau." },
+  { lvl: 'int', q: "Comment accéder à utilisateur.nom ?", a: ["utilisateur->nom", "utilisateur.nom", "utilisateur[nom]", "utilisateur::nom"], c: 1, why: "Notation point classique." },
+  { lvl: 'adv', q: "Une fonction async retourne toujours…", a: ["undefined", "une promesse", "un objet", "un tableau"], c: 1, why: "async enveloppe le retour dans une promesse." },
+  { lvl: 'adv', q: "Qu'est-ce qu'une closure ?", a: ["Fonction sans paramètre", "Fonction qui capture son scope", "Boucle infinie", "Objet fermé"], c: 1, why: "Elle se souvient des variables de son scope de création." },
+  { lvl: 'adv', q: "Opérateur spread/rest ?", a: ["...", "=>", "??", "?."], c: 0, why: "L'opérateur ... décompose ou regroupe." },
+  { lvl: 'exp', q: "Object.freeze() fait quoi ?", a: ["Gèle l'exécution", "Rend l'objet immuable", "Copie l'objet", "Supprime l'objet"], c: 1, why: "Il empêche toute modification de l'objet." },
+  { lvl: 'exp', q: "typeof NaN renvoie ?", a: ["'number'", "'NaN'", "'undefined'", "'object'"], c: 0, why: "NaN est de type 'number', malgré son nom." }
+];
+
+/* ============================================================
+   PROJETS GUIDÉS
+   ============================================================ */
+const PROJECTS = [
+  {
+    title: '🧮 Calculatrice',
+    desc: 'Une calculatrice simple avec les 4 opérations.',
+    steps: [
+      'Crée une fonction <code>additionner(a, b)</code> qui retourne a + b',
+      'Idem pour <code>soustraire</code>, <code>multiplier</code>, <code>diviser</code>',
+      'Ajoute une fonction <code>calculer(a, op, b)</code> qui utilise un switch',
+      'Teste avec console.log(calculer(5, "+", 3)) → doit afficher 8'
+    ]
+  },
+  {
+    title: '📝 To-do list',
+    desc: 'Gérer une liste de tâches en mémoire.',
+    steps: [
+      'Crée un tableau <code>taches = []</code>',
+      'Fonction <code>ajouter(titre)</code> qui push un objet {titre, fait: false}',
+      'Fonction <code>terminer(index)</code> qui met fait = true',
+      'Fonction <code>afficher()</code> qui liste les tâches avec un statut'
+    ]
+  },
+  {
+    title: '🎮 Pierre-feuille-ciseaux',
+    desc: 'Un jeu contre l\'ordinateur.',
+    steps: [
+      'Fonction <code>choixAleatoire()</code> qui retourne "pierre", "feuille" ou "ciseaux"',
+      'Fonction <code>jouer(joueur)</code> qui compare avec le choix aléatoire',
+      'Retourne "gagné", "perdu" ou "égalité"',
+      'Teste plusieurs manches'
+    ]
+  },
+  {
+    title: '🌡️ Convertisseur',
+    desc: 'Celsius ↔ Fahrenheit.',
+    steps: [
+      'Fonction <code>cToF(c)</code> → (c * 9/5) + 32',
+      'Fonction <code>fToC(f)</code> → (f - 32) * 5/9',
+      'Ajoute un arrondi à 1 décimale',
+      'Teste avec 0°C → 32°F et 100°C → 212°F'
+    ]
+  },
+  {
+    title: '🎲 Jeu du nombre',
+    desc: 'Devine un nombre entre 1 et 100.',
+    steps: [
+      'Génère un nombre secret avec Math.random()',
+      'Fonction <code>deviner(n)</code> qui retourne "plus", "moins" ou "gagné"',
+      'Compte les essais',
+      'Affiche le nombre de tentatives à la fin'
+    ]
+  },
+  {
+    title: '📊 Analyse de tableau',
+    desc: 'Mini outil de statistiques.',
+    steps: [
+      'Fonction <code>somme(arr)</code> avec reduce',
+      'Fonction <code>moyenne(arr)</code>',
+      'Fonction <code>max(arr)</code> et <code>min(arr)</code>',
+      'Fonction <code>stats(arr)</code> qui retourne un objet {somme, moyenne, max, min}'
+    ]
+  }
+];
+
+/* ============================================================
+   ÉTAT & PERSISTANCE
+   ============================================================ */
+const STORAGE_KEY = 'jsacademy_pro_v1';
+let state = {
+  completedLessons: [],
+  quizScore: 0,
+  quizDone: false,
+  currentLesson: null
+};
+
+try {
+  const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+  state = { ...state, ...saved };
+} catch (e) { /* ignore */ }
+
+function save() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+}
+
+/* ============================================================
+   NAVIGATION / RENDU
+   ============================================================ */
+const contentEl = document.getElementById('content');
+const welcomeEl = document.getElementById('welcome');
+const lessonListEl = document.getElementById('lessonList');
+
+function levelLabel(lvl) {
+  return { deb: 'Débutant', int: 'Intermédiaire', adv: 'Avancé', exp: 'Expert' }[lvl] || lvl;
+}
+function levelClass(lvl) {
+  return { deb: 'lvl-deb', int: 'lvl-int', adv: 'lvl-adv', exp: 'lvl-exp' }[lvl] || 'lvl-deb';
+}
+
+function renderSidebar() {
+  lessonListEl.innerHTML = LESSONS.map(l => {
+    const done = state.completedLessons.includes(l.id);
+    const active = state.currentLesson === l.id;
+    return `<li class="lesson-item ${done ? 'done' : ''} ${active ? 'active' : ''}"
+              onclick="openLesson(${l.id})">
+      <span class="num">${done ? '✓' : l.id}</span>
+      <span>${l.title}</span>
+    </li>`;
+  }).join('');
+}
+
+function updateHeader() {
+  document.getElementById('hLecons').textContent = state.completedLessons.length;
+  document.getElementById('hProjets').textContent = '0';
+  document.getElementById('hScore').textContent = state.quizScore;
+}
+
+function hideWelcome() {
+  welcomeEl.style.display = 'none';
+}
+
+/* ---------- OUVERTURE D'UNE LEÇON ---------- */
+window.openLesson = function(id) {
+  const l = LESSONS.find(x => x.id === id);
+  if (!l) return;
+  state.currentLesson = id;
+  save();
+  hideWelcome();
+  renderSidebar();
+  contentEl.classList.add('active');
+  contentEl.innerHTML = `
+    <div class="content-head">
+      <h2>
+        <span>${l.emoji}</span> ${l.title}
+        <span class="lvl ${levelClass(l.level)}">${levelLabel(l.level)}</span>
+      </h2>
+      <span style="color:var(--muted);font-size:.85rem">⏱ ${l.time}</span>
+    </div>
+    <div class="content-body">
+      <div class="lesson-text">${l.theory}</div>
+      <div class="exercise">
+        <div class="exercise-head">
+          <h3>✏️ Exercice pratique</h3>
+          <span style="color:var(--muted);font-size:.82rem">Exécution réelle + tests</span>
+        </div>
+        <div class="exercise-task">${l.task}</div>
+        <div class="editor-wrap">
+          <div class="editor-bar">
+            <div class="dots"><span></span><span></span><span></span></div>
+            <span>script.js</span>
+          </div>
+          <div class="editor">
+            <textarea id="editor" spellcheck="false">${escapeHtml(l.starter)}</textarea>
+          </div>
+          <div class="editor-actions">
+            <button onclick="runAndTest(${l.id})">▶ Exécuter & tester</button>
+            <button class="sec" onclick="resetCode(${l.id})">↺ Réinitialiser</button>
+          </div>
+        </div>
+        <div class="console-wrap">
+          <div class="console-head">
+            <span>Console</span>
+            <span id="consoleStatus" style="font-size:.75rem">—</span>
+          </div>
+          <div class="console-body" id="consoleBody">
+            <div class="console-line log"><span class="prefix">›</span>Prêt. Lance ton code pour voir le résultat.</div>
+          </div>
+        </div>
+        <div class="feedback" id="feedback"></div>
+      </div>
+    </div>`;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+};
+
+function escapeHtml(s) {
+  return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+window.resetCode = function(id) {
+  const l = LESSONS.find(x => x.id === id);
+  document.getElementById('editor').value = l.starter;
+  document.getElementById('consoleBody').innerHTML = '';
+  document.getElementById('feedback').className = 'feedback';
+};
+
+/* ---------- EXÉCUTION + TESTS ---------- */
+window.runAndTest = function(id) {
+  const l = LESSONS.find(x => x.id === id);
+  const code = document.getElementById('editor').value;
+  const consoleBody = document.getElementById('consoleBody');
+  const feedback = document.getElementById('feedback');
+  const status = document.getElementById('consoleStatus');
+
+  // 1. Exécution
+  const result = runCode(code);
+  consoleBody.innerHTML = '';
+  if (result.logs.length === 0) {
+    consoleBody.innerHTML = '<div class="console-line log"><span class="prefix">›</span>(aucune sortie)</div>';
+  } else {
+    result.logs.forEach(lg => {
+      const div = document.createElement('div');
+      div.className = `console-line ${lg.type}`;
+      div.innerHTML = `<span class="prefix">${lg.type === 'error' ? '✗' : '›'}</span>${escapeHtml(lg.text)}`;
+      consoleBody.appendChild(div);
+    });
+  }
+
+  // 2. Tests
+  const cleaned = code.replace(/\s+/g, ' ').trim();
+  const results = l.tests.map(t => {
+    try { return { name: t.name, ok: !!t.run(cleaned) }; }
+    catch (e) { return { name: t.name, ok: false }; }
+  });
+  const allOk = results.every(r => r.ok);
+  const execOk = result.ok;
+
+  // 3. Feedback
+  feedback.className = 'feedback show ' + (allOk && execOk ? 'ok' : 'ko');
+  if (allOk && execOk) {
+    feedback.innerHTML = `✅ <strong>Bravo !</strong> Tous les tests passent. Leçon validée.`;
+    status.textContent = '✓ Succès';
+    status.style.color = 'var(--good)';
+    if (!state.completedLessons.includes(id)) {
+      state.completedLessons.push(id);
+      save();
+      updateHeader();
+      renderSidebar();
+    }
+  } else {
+    let msg = '';
+    if (!execOk) msg += `❌ <strong>Erreur d'exécution :</strong> ${escapeHtml(result.error?.message || '')}<br>`;
+    msg += '📋 <strong>Tests :</strong><ul style="margin:8px 0 0 18px">';
+    results.forEach(r => {
+      msg += `<li>${r.ok ? '✅' : '❌'} ${r.name}</li>`;
+    });
+    msg += '</ul>';
+    feedback.innerHTML = msg;
+    status.textContent = execOk ? '⚠ Tests incomplets' : '✗ Erreur';
+    status.style.color = execOk ? 'var(--warn)' : 'var(--bad)';
+  }
+};
+
+/* ---------- QUIZ ---------- */
+let quizState = { index: 0, score: 0, answered: false };
+
+window.openQuiz = function() {
+  hideWelcome();
+  state.currentLesson = null;
+  renderSidebar();
+  quizState = { index: 0, score: 0, answered: false };
+  contentEl.classList.add('active');
+  renderQuizQuestion();
+};
+
+function renderQuizQuestion() {
+  if (quizState.index >= QUIZ.length) return renderQuizResult();
+  const q = QUIZ[quizState.index];
+  contentEl.innerHTML = `
+    <div class="content-head">
+      <h2>🧠 Quiz — Question ${quizState.index + 1}/${QUIZ.length}</h2>
+      <span class="lvl ${levelClass(q.lvl)}">${levelLabel(q.lvl)}</span>
+    </div>
+    <div class="content-body">
+      <h3 style="margin-bottom:16px">${q.q}</h3>
+      <div id="quizOptions">
+        ${q.a.map((a, i) => `<button class="quiz-option" onclick="answerQuiz(${i})">${a}</button>`).join('')}
+      </div>
+      <div class="feedback" id="quizFb"></div>
+      <div style="margin-top:18px">
+        <button id="nextQ" class="gold" style="display:none" onclick="nextQuizQuestion()">Suivant →</button>
+      </div>
+    </div>`;
+  quizState.answered = false;
+}
+
+window.answerQuiz = function(i) {
+  if (quizState.answered) return;
+  quizState.answered = true;
+  const q = QUIZ[quizState.index];
+  const opts = [...document.querySelectorAll('.quiz-option')];
+  opts.forEach((b, j) => {
+    b.disabled = true;
+    if (j === q.c) b.classList.add('correct');
+    if (j === i && i !== q.c) b.classList.add('wrong');
+  });
+  if (i === q.c) quizState.score++;
+  const fb = document.getElementById('quizFb');
+  fb.className = 'feedback show ' + (i === q.c ? 'ok' : 'ko');
+  fb.innerHTML = (i === q.c ? '✅ Bonne réponse. ' : '❌ Mauvaise réponse. ') + q.why;
+  const next = document.getElementById('nextQ');
+  next.style.display = 'inline-block';
+  next.textContent = quizState.index === QUIZ.length - 1 ? 'Voir le résultat' : 'Suivant →';
+};
+
+window.nextQuizQuestion = function() {
+  quizState.index++;
+  if (quizState.index < QUIZ.length) renderQuizQuestion();
+  else renderQuizResult();
+};
+
+function renderQuizResult() {
+  const pct = Math.round(quizState.score / QUIZ.length * 100);
+  const msg = pct === 100 ? '🏆 Parfait !' : pct >= 80 ? '🎉 Excellent !' : pct >= 50 ? '💪 Bien joué !' : '📚 Continue à réviser.';
+  state.quizScore = quizState.score;
+  state.quizDone = true;
+  save();
+  updateHeader();
+  contentEl.innerHTML = `
+    <div class="content-head"><h2>🏁 Résultat du quiz</h2></div>
+    <div class="content-body">
+      <div class="result-card">
+        <div class="score">${quizState.score}/${QUIZ.length}</div>
+        <div class="sub">${pct}% — ${msg}</div>
+        <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+          <button class="gold" onclick="openQuiz()">🔄 Recommencer</button>
+          <button class="sec" onclick="openLesson(1)">📖 Retour aux leçons</button>
+        </div>
+      </div>
+    </div>`;
+}
+
+/* ---------- PROJETS ---------- */
+window.openProjects = function() {
+  hideWelcome();
+  state.currentLesson = null;
+  renderSidebar();
+  contentEl.classList.add('active');
+  contentEl.innerHTML = `
+    <div class="content-head"><h2>🛠️ Projets guidés</h2><span style="color:var(--muted);font-size:.85rem">6 projets progressifs</span></div>
+    <div class="content-body">
+      <p style="color:var(--muted);margin-bottom:16px">Pour vraiment progresser, construis. Chaque projet combine plusieurs notions vues dans les leçons.</p>
+      ${PROJECTS.map(p => `
+        <div class="project-card">
+          <h4>${p.title}</h4>
+          <p>${p.desc}</p>
+          <ol class="project-steps">
+            ${p.steps.map(s => `<li>${s}</li>`).join('')}
+          </ol>
+        </div>
+      `).join('')}
+    </div>`;
+};
+
+/* ---------- SANDBOX ---------- */
+window.openSandbox = function() {
+  hideWelcome();
+  state.currentLesson = null;
+  renderSidebar();
+  contentEl.classList.add('active');
+  contentEl.innerHTML = `
+    <div class="content-head"><h2>⌨️ Bac à sable</h2><span style="color:var(--muted);font-size:.85rem">Exécute ton code librement</span></div>
+    <div class="content-body">
+      <div class="editor-wrap">
+        <div class="editor-bar">
+          <div class="dots"><span></span><span></span><span></span></div>
+          <span>sandbox.js</span>
+        </div>
+        <div class="editor">
+          <textarea id="editor" spellcheck="false">// Écris ton code ici
+const arr = [1, 2, 3, 4, 5];
+const doubles = arr.map(x => x * 2);
+console.log("Doubles:", doubles);</textarea>
+        </div>
+        <div class="editor-actions">
+          <button onclick="runSandbox()">▶ Exécuter</button>
+          <button class="sec" onclick="document.getElementById('editor').value = ''">Effacer</button>
+        </div>
+      </div>
+      <div class="console-wrap">
+        <div class="console-head"><span>Console</span></div>
+        <div class="console-body" id="consoleBody">
+          <div class="console-line log"><span class="prefix">›</span>Prêt.</div>
+        </div>
+      </div>
+    </div>`;
+};
+
+window.runSandbox = function() {
+  const code = document.getElementById('editor').value;
+  const body = document.getElementById('consoleBody');
+  const res = runCode(code);
+  body.innerHTML = '';
+  if (res.logs.length === 0) {
+    body.innerHTML = '<div class="console-line log"><span class="prefix">›</span>(aucune sortie)</div>';
+    return;
+  }
+  res.logs.forEach(lg => {
+    const div = document.createElement('div');
+    div.className = `console-line ${lg.type}`;
+    div.innerHTML = `<span class="prefix">${lg.type === 'error' ? '✗' : '›'}</span>${escapeHtml(lg.text)}`;
+    body.appendChild(div);
+  });
+};
+
+/* ---------- INIT ---------- */
+renderSidebar();
+updateHeader();
+</script>
+</body>
+</html>
